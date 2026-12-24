@@ -1,9 +1,13 @@
+import contextlib
+import io
 import math
 import random
 import unittest
+import unittest.mock
 from bisect import bisect_left
 
 from curvesearch import CurveSearch
+from curvesearch.__main__ import main
 
 N = 5000
 SHAPES = {
@@ -124,6 +128,17 @@ class SearchTest(unittest.TestCase):
             CurveSearch([1.0, math.nan])
         with self.assertRaises(ValueError):
             CurveSearch([1.0]).find(math.nan)
+
+
+class CommandLineTest(unittest.TestCase):
+    def test_output(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), \
+                unittest.mock.patch("sys.stdin", io.StringIO(",".join(str(2 ** i) for i in range(64)))):
+            main(["-", "--find", "1024", "1000"])
+        self.assertIn("growth:   exponential", out.getvalue())
+        self.assertIn("find 1024: index 10", out.getvalue())
+        self.assertIn("find 1000: not found (would go at 10)", out.getvalue())
 
 
 if __name__ == "__main__":

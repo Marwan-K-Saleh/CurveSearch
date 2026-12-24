@@ -1,5 +1,7 @@
 # curvesearch
 
+> **disclaimer:** this readme was written by claude after the user brain dumped the idea.
+
 different data grows and concentrates at different points, so why does binary search
 always start in the middle?
 

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curvesearch"
+version = "0.1.0"
+description = "Binary search customised to how your data grows"
+readme = "README.md"
+requires-python = ">=3.9"
+
+[project.scripts]
+curvesearch = "curvesearch.__main__:main"
+
+[tool.setuptools]
+packages = ["curvesearch"]
